@@ -35,6 +35,20 @@ Reset everything with `docker compose down -v`.
 
 Tests need Java 8 and Maven: `mvn test`. The Docker build skips them to keep startup quick.
 
+## Run it as a service
+
+On a Linux server with systemd, this keeps boxscore running and starts it again after a reboot:
+
+```bash
+sudo bash install-service.sh
+```
+
+It installs `systemd/boxscore.service` with this checkout's path filled in. After that, use `systemctl status|restart|stop boxscore` and `journalctl -u boxscore`.
+
+Both ports listen on `127.0.0.1` only, so put a reverse proxy such as Caddy or nginx in front to make the API public.
+
+`sudo bash uninstall-service.sh` removes the service. It stops the containers but keeps the database.
+
 ## API
 
 | Method | Path | What it does |

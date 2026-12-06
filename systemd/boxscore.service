@@ -1,0 +1,18 @@
+# Template: install-service.sh fills in __DIR__ and __DOCKER__.
+[Unit]
+Description=Boxscore box score service (docker compose)
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=__DIR__
+ExecStart=__DOCKER__ compose up -d --build --wait
+# stop, not down: down would remove the containers, and MySQL's data with them.
+ExecStop=__DOCKER__ compose stop
+TimeoutStartSec=600
+
+[Install]
+WantedBy=multi-user.target
