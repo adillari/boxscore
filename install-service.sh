@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Installs boxscore as a systemd service that starts on boot. Run from the repo: sudo bash install-service.sh
+# Safe to re-run: after a git pull it rebuilds and restarts; the database is kept.
 set -eu
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
